@@ -1,0 +1,27 @@
+{
+  "name": "switchdeck",
+  "version": "0.2.0",
+  "description": "SwitchDeck Linux frontend",
+  "main": "main.js",
+  "author": "SwitchDeck",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --linux AppImage"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.switchdeck.desktop",
+    "productName": "SwitchDeck",
+    "directories": { "output": "dist" },
+    "files": ["main.js", "preload.js", "index.html", "styles.css", "renderer.js", "assets/**/*"],
+    "linux": {
+      "target": ["AppImage"],
+      "category": "Game",
+      "artifactName": "SwitchDeck-${version}.${ext}"
+    }
+  }
+}

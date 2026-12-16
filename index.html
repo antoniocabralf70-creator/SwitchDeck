@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SwitchDeck</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><div class="logo">S</div><div><b>SWITCHDECK</b><small>GAMING HUB</small></div></div>
+    <div class="nav-label">MENU PRINCIPAL</div>
+    <button class="nav active" data-page="library">▦ <span>Biblioteca</span></button>
+    <button class="nav" data-page="recent">◷ <span>Recentes</span></button>
+    <div class="nav-label">SISTEMA</div>
+    <button class="nav" data-page="settings">⚙ <span>Configurações</span></button>
+    <div class="sidebar-bottom"><span class="status-dot"></span> FRONTEND v0.2.0</div>
+  </aside>
+  <main class="main">
+    <header><div><div class="eyebrow">SUA CENTRAL DE JOGOS</div><h1 id="page-title">Biblioteca</h1></div><div class="profile">SD <span>DESKTOP</span></div></header>
+    <section id="library-page" class="page">
+      <div class="hero">
+        <div><div class="pill">SUA EXPERIÊNCIA GAMER</div><h2>Todos os seus jogos.<br><em>Em um só lugar.</em></h2><p>Organize sua coleção em uma interface feita para jogar.</p><button class="primary" id="add-games">＋ ADICIONAR JOGOS</button></div>
+        <div class="hero-mark">S<span>◆</span></div>
+      </div>
+      <div class="section-head"><div><h3>Sua coleção</h3><p id="game-count">Nenhum jogo adicionado</p></div><div class="sort">ORDENAR: <b>NOME</b></div></div>
+      <div id="games" class="games">
+        <div class="empty"><div class="empty-icon">🎮</div><b>Sua biblioteca está vazia</b><span>Adicione arquivos de jogos para montar sua coleção.</span></div>
+      </div>
+    </section>
+    <section id="recent-page" class="page hidden"><div class="placeholder"><div>◷</div><h2>Jogos recentes</h2><p>Os jogos adicionados aparecerão aqui.</p></div></section>
+    <section id="settings-page" class="page hidden">
+      <div class="settings-card"><h3>Preferências</h3><div class="setting"><div><b>Interface</b><span>Tema visual do SwitchDeck</span></div><strong>Escuro · Azul</strong></div><div class="setting"><div><b>Entrada</b><span>Controle, teclado e mouse</span></div><strong>Detectável pelo sistema</strong></div><div class="setting"><div><b>Núcleo de emulação</b><span>Responsável por executar os jogos</span></div><strong class="warning">Não integrado</strong></div><div class="setting"><div><b>Renderização e resolução</b><span>Opções dependem do núcleo conectado</span></div><strong>Indisponível</strong></div></div>
+      <div class="notice">Esta versão é o frontend do SwitchDeck. Ela organiza arquivos, mas ainda não emula jogos. A execução exige um núcleo compatível integrado separadamente e arquivos obtidos legalmente. Nenhum jogo, firmware ou chave protegida é incluído.</div>
+    </section>
+    <footer>SWITCHDECK <span>DESKTOP EDITION · 0.2.0</span></footer>
+  </main>
+  <script src="renderer.js"></script>
+</body>
+</html>
