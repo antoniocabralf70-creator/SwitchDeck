@@ -1,27 +1,36 @@
+
 name: Build SwitchDeck AppImage
+
 on:
   workflow_dispatch:
   push:
-    branches: [ main, master ]
+    branches: [main, master]
+
 permissions:
   contents: read
+
 jobs:
   build:
     runs-on: ubuntu-22.04
+    timeout-minutes: 30
+
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: npm
+      - uses: actions/checkout@v4
+
+      - name: Check Node.js
+        run: |
+          node --version
+          npm --version
+
       - name: Install dependencies
-        run: npm install
-      - name: Build Linux AppImage
+        run: npm install --no-audit --no-fund
+
+      - name: Build AppImage
         run: npm run dist
+
       - name: Upload AppImage
         uses: actions/upload-artifact@v4
         with:
           name: SwitchDeck-Linux-AppImage
           path: dist/*.AppImage
+          if-no-files-found: error
